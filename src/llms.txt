@@ -15,6 +15,7 @@
 - **Agentic coding workshops** – shows development teams how to integrate AI coding agents into existing workflows in a controlled way.
 - **Software & API audits** – reviews existing systems, interfaces and automations for weaknesses and unused potential.
 - **MVP development** – turns a business idea into a lean prototype that tests assumptions quickly.
+- **Google Ads for local businesses** – search ads plus a simple enquiry page for trades and service businesses on the Upper Rhine (Waldshut and Lörrach districts); ad budget paid directly to Google, compensation mainly per qualified enquiry or job, 30-day trial, cancellable monthly. German-only page: https://robin-gerth.de/de/lokale-betriebe
 - **Quick check** – short conversation about where automation pays off in a given business, about 30 minutes, free of charge.
 
 ## Tech stack
@@ -38,5 +39,6 @@ Python, Django, Django REST Framework, Vue, Angular, TypeScript, Shopware 6, PHP
 - Homepage DE: https://robin-gerth.de/de
 - Privacy Policy EN: https://robin-gerth.de/en/privacy-policy
 - Privacy Policy DE: https://robin-gerth.de/de/privacy-policy
+- Google Ads for local businesses (German only): https://robin-gerth.de/de/lokale-betriebe
 - Legal Notice / Impressum EN: https://robin-gerth.de/en/legal-notice
 - Legal Notice / Impressum DE: https://robin-gerth.de/de/legal-notice

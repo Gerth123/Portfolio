@@ -99,6 +99,24 @@
   }
 }
 
+.consulting-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  color: var(--portfolio-green);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
 @media (max-width: 991.98px) {
   .consulting-quickcheck {
     grid-template-columns: minmax(0, 1fr);

@@ -1,4 +1,4 @@
-import { NgFor } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../services/language.service';
@@ -9,12 +9,14 @@ type ConsultingOffer = {
   icon: string;
   title: Record<Language, string>;
   text: Record<Language, string>;
+  /** Optional detail page; the router commands are used as-is, independent of the current language. */
+  link?: { commands: string[]; label: Record<Language, string> };
 };
 
 @Component({
   selector: 'app-consulting',
   standalone: true,
-  imports: [NgFor, RouterLink],
+  imports: [NgFor, NgIf, RouterLink],
   templateUrl: './consulting.component.html',
   styleUrl: './consulting.component.scss',
 })
@@ -98,6 +100,22 @@ export class ConsultingComponent {
         de: 'Ich baue aus einer Geschäftsidee einen schlanken Prototyp, mit dem sich Annahmen schnell testen lassen.',
       },
     },
+    {
+      icon: '../../assets/icons/location.svg',
+      title: {
+        en: 'Google Ads for local businesses',
+        de: 'Google-Anzeigen für lokale Betriebe',
+      },
+      text: {
+        en: 'For trades and service businesses on the Upper Rhine: search ads and a simple enquiry page, paid mainly on results.',
+        de: 'Für Handwerker und Dienstleister am Hochrhein: Suchanzeigen und eine einfache Anfrageseite, überwiegend nach Ergebnis bezahlt.',
+      },
+      // The detail page exists in German only.
+      link: {
+        commands: ['/', 'de', 'lokale-betriebe'],
+        label: { en: 'Learn more (in German)', de: 'Mehr erfahren' },
+      },
+    },
   ];
 
   constructor(private languageService: LanguageService) {}
@@ -112,6 +130,10 @@ export class ConsultingComponent {
 
   getOfferText(offer: ConsultingOffer): string {
     return offer.text[this.getCurrentLanguage()];
+  }
+
+  getOfferLinkLabel(offer: ConsultingOffer): string {
+    return offer.link?.label[this.getCurrentLanguage()] ?? '';
   }
 
   getCurrentLanguage(): Language {

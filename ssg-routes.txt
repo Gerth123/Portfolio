@@ -4,3 +4,4 @@
 /de/privacy-policy
 /en/legal-notice
 /de/legal-notice
+/de/lokale-betriebe

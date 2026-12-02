@@ -1,0 +1,291 @@
+<main class="local-business">
+  <!-- Hero -->
+  <section class="lb-hero section-shell" aria-labelledby="lb-title">
+    <div class="container-xxl">
+      <div class="lb-hero-inner">
+        <span class="portfolio-eyebrow">Hochrhein · Waldshut · Lörrach</span>
+        <h1 id="lb-title" class="lb-hero-title">
+          Mehr Anfragen aus Ihrer Region – <span class="lb-hero-accent">über Google-Anzeigen</span>
+        </h1>
+        <p class="lb-hero-copy">
+          Wer am Hochrhein nach Ihrer Leistung sucht, soll bei Ihnen landen. Ich richte die Anzeigen ein, kümmere mich
+          laufend darum und werde überwiegend nur bezahlt, wenn Anfragen kommen.
+        </p>
+        <div class="lb-hero-actions">
+          <a class="btn btn-portfolio" href="#kontakt" (click)="scrollToContact($event)">Kostenloses Erstgespräch</a>
+          <a class="btn btn-outline-portfolio" href="#ablauf">So läuft es ab</a>
+        </div>
+        <p class="lb-hero-note">
+          Ich mache das nebenberuflich und melde mich abends oder am Wochenende bei Ihnen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Für wen -->
+  <section class="section-shell section-shell--compact" aria-labelledby="lb-audience">
+    <div class="container-xxl">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="accent-line accent-line--green accent-line--to-left"></span>
+        <h2 id="lb-audience" class="section-title lb-section-title">Für Betriebe zwischen Waldshut, Bad Säckingen und Lörrach</h2>
+      </div>
+      <p class="section-copy lb-lead">
+        Ich arbeite mit Handwerkern und Dienstleistern am Hochrhein, aus Waldshut-Tiengen, Bad Säckingen, Lörrach und Umgebung –
+        im Moment vor allem mit diesen Branchen:
+      </p>
+      <ul class="lb-trades" role="list">
+        <li *ngFor="let trade of trades" class="lb-trade">{{ trade }}</li>
+      </ul>
+      <p class="section-copy lb-small mt-3 mb-0">
+        Ihr Betrieb ist nicht dabei? Fragen Sie einfach. Oft passt es trotzdem.
+      </p>
+    </div>
+  </section>
+
+  <!-- Ablauf -->
+  <section id="ablauf" class="section-shell section-shell--compact" aria-labelledby="lb-steps">
+    <div class="container-xxl">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="accent-line accent-line--to-left"></span>
+        <h2 id="lb-steps" class="section-title lb-section-title">So läuft es ab</h2>
+      </div>
+      <ol class="lb-steps" role="list">
+        <li *ngFor="let step of steps; let i = index" class="portfolio-card lb-step">
+          <span class="lb-step-number" aria-hidden="true">{{ i + 1 }}</span>
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Vergütung -->
+  <section class="section-shell section-shell--compact" aria-labelledby="lb-terms">
+    <div class="container-xxl">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="accent-line accent-line--green accent-line--to-left"></span>
+        <h2 id="lb-terms" class="section-title lb-section-title">Was es kostet – und wann ich bezahlt werde</h2>
+      </div>
+      <div class="lb-terms">
+        <article *ngFor="let term of terms" class="portfolio-card lb-term">
+          <h3>{{ term.title }}</h3>
+          <p>{{ term.text }}</p>
+        </article>
+      </div>
+      <p class="lb-honest">
+        Ehrlich gesagt: Wie viele Menschen in Ihrer Gegend nach Ihrer Leistung suchen, kann niemand vorhersagen. Darum
+        verspreche ich keine bestimmte Zahl an Anfragen – und werde nach Ergebnis bezahlt.
+      </p>
+    </div>
+  </section>
+
+  <!-- Zusätzlich -->
+  <section class="section-shell section-shell--compact" aria-labelledby="lb-extras">
+    <div class="container-xxl">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="accent-line accent-line--to-left"></span>
+        <h2 id="lb-extras" class="section-title lb-section-title">Auf Wunsch zusätzlich</h2>
+      </div>
+      <div class="lb-extras">
+        <article *ngFor="let extra of extras" class="portfolio-card portfolio-card--quiet lb-extra">
+          <h3>{{ extra.title }}</h3>
+          <p>{{ extra.text }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-shell section-shell--compact" aria-labelledby="lb-faq">
+    <div class="container-xxl">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="accent-line accent-line--green accent-line--to-left"></span>
+        <h2 id="lb-faq" class="section-title lb-section-title">Häufige Fragen</h2>
+      </div>
+      <div class="lb-faq">
+        <details *ngFor="let faq of faqs; let first = first" class="portfolio-card lb-faq-item" [open]="first">
+          <summary>{{ faq.question }}</summary>
+          <p>{{ faq.answer }}</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt" #contactSection class="section-shell lb-contact" aria-labelledby="lb-contact">
+    <div class="container-xxl">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="accent-line accent-line--to-left"></span>
+        <h2 id="lb-contact" class="section-title lb-section-title">Kostenloses Erstgespräch</h2>
+      </div>
+
+      <div class="row g-4 g-lg-5 align-items-start">
+        <div class="col-lg-5">
+          <p class="section-copy lb-lead mb-3">
+            Schreiben Sie mir kurz, was für einen Betrieb Sie haben und wo. Ich melde mich abends oder am Wochenende
+            und wir vereinbaren ein Gespräch – am Telefon oder bei Ihnen vor Ort.
+          </p>
+          <p class="section-copy lb-small mb-0">
+            Lieber per E-Mail?
+            <a class="lb-link" [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
+          </p>
+        </div>
+
+        <div class="col-lg-7">
+          <form
+            #ngForm="ngForm"
+            (ngSubmit)="onSubmit(ngForm)"
+            novalidate
+            class="portfolio-card card lb-form"
+            aria-label="Anfrage für ein Erstgespräch"
+          >
+            <div class="card-body">
+              <div class="lb-field">
+                <label for="lb-topic">Worum geht es?</label>
+                <select id="lb-topic" name="topic" class="form-select lb-control" [(ngModel)]="contactData.topic">
+                  <option *ngFor="let topic of topics" [value]="topic.value">{{ topic.label }}</option>
+                </select>
+              </div>
+
+              <div class="lb-field">
+                <label for="lb-name">Name</label>
+                <input
+                  id="lb-name"
+                  name="name"
+                  type="text"
+                  class="form-control lb-control"
+                  autocomplete="name"
+                  required
+                  pattern="^[A-Za-zÀ-ÖØ-öø-ÿß][A-Za-zÀ-ÖØ-öø-ÿß .'\-]*$"
+                  [(ngModel)]="contactData.name"
+                  #nameInput="ngModel"
+                  [class.is-error]="nameInput.invalid && nameInput.touched"
+                  [attr.aria-invalid]="nameInput.invalid && nameInput.touched"
+                  aria-describedby="lb-name-error"
+                />
+                <p id="lb-name-error" class="lb-error" [class.visible]="nameInput.invalid && nameInput.touched">
+                  Bitte geben Sie Ihren Namen ein.
+                </p>
+              </div>
+
+              <div class="lb-field">
+                <label for="lb-email">E-Mail</label>
+                <input
+                  id="lb-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  class="form-control lb-control"
+                  autocomplete="email"
+                  required
+                  pattern="^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$"
+                  [(ngModel)]="contactData.email"
+                  #emailInput="ngModel"
+                  [class.is-error]="emailInput.invalid && emailInput.touched"
+                  [attr.aria-invalid]="emailInput.invalid && emailInput.touched"
+                  aria-describedby="lb-email-error"
+                />
+                <p id="lb-email-error" class="lb-error" [class.visible]="emailInput.invalid && emailInput.touched">
+                  Bitte geben Sie eine gültige E-Mail-Adresse ein.
+                </p>
+              </div>
+
+              <div class="lb-field-row">
+                <div class="lb-field">
+                  <label for="lb-phone">Telefon <span class="lb-optional">(freiwillig, für einen Rückruf)</span></label>
+                  <input
+                    id="lb-phone"
+                    name="phone"
+                    type="tel"
+                    inputmode="tel"
+                    class="form-control lb-control"
+                    autocomplete="tel"
+                    pattern="^[+0-9 ()/\-]{6,}$"
+                    [(ngModel)]="contactData.phone"
+                    #phoneInput="ngModel"
+                    [class.is-error]="phoneInput.invalid && phoneInput.touched"
+                    [attr.aria-invalid]="phoneInput.invalid && phoneInput.touched"
+                    aria-describedby="lb-phone-error"
+                  />
+                  <p id="lb-phone-error" class="lb-error" [class.visible]="phoneInput.invalid && phoneInput.touched">
+                    Bitte nur Ziffern, Leerzeichen und + eingeben.
+                  </p>
+                </div>
+
+                <div class="lb-field">
+                  <label for="lb-location">Ort <span class="lb-optional">(freiwillig)</span></label>
+                  <input
+                    id="lb-location"
+                    name="location"
+                    type="text"
+                    class="form-control lb-control"
+                    autocomplete="address-level2"
+                    placeholder="z. B. Waldshut-Tiengen"
+                    [(ngModel)]="contactData.location"
+                  />
+                </div>
+              </div>
+
+              <div class="lb-field">
+                <label for="lb-message">Ihre Nachricht</label>
+                <textarea
+                  id="lb-message"
+                  name="message"
+                  class="form-control lb-control"
+                  rows="5"
+                  required
+                  minlength="10"
+                  placeholder="Was für einen Betrieb haben Sie, und welche Aufträge möchten Sie mehr?"
+                  [(ngModel)]="contactData.message"
+                  #messageInput="ngModel"
+                  [class.is-error]="messageInput.invalid && messageInput.touched"
+                  [attr.aria-invalid]="messageInput.invalid && messageInput.touched"
+                  aria-describedby="lb-message-error"
+                ></textarea>
+                <p id="lb-message-error" class="lb-error" [class.visible]="messageInput.invalid && messageInput.touched">
+                  Bitte schreiben Sie mindestens ein paar Worte (10 Zeichen).
+                </p>
+              </div>
+
+              <div class="form-check lb-privacy">
+                <input
+                  id="lb-privacy"
+                  name="privacyChecked"
+                  type="checkbox"
+                  class="form-check-input"
+                  required
+                  [(ngModel)]="contactData.privacyChecked"
+                  #privacyInput="ngModel"
+                  aria-describedby="lb-privacy-error"
+                />
+                <label class="form-check-label" for="lb-privacy">
+                  Ich habe die
+                  <a [routerLink]="['/', 'de', 'privacy-policy']">Datenschutzbestimmungen</a>
+                  gelesen und bin mit der Verarbeitung meiner Angaben zur Beantwortung der Anfrage einverstanden.
+                </label>
+                <p id="lb-privacy-error" class="lb-error" [class.visible]="privacyInput.invalid && privacyInput.touched">
+                  Bitte bestätigen Sie die Datenschutzbestimmungen.
+                </p>
+              </div>
+
+              <p class="lb-status lb-status--success" role="status" *ngIf="successMessage">{{ successMessage }}</p>
+              <p class="lb-status lb-status--error" role="alert" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+              <button type="submit" class="btn btn-portfolio lb-submit" [disabled]="ngForm.invalid || isSending">
+                {{ isSending ? 'Wird gesendet …' : 'Anfrage senden' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Mobile: always-reachable contact actions until the form itself is on screen. -->
+<nav class="lb-action-bar" [class.is-hidden]="!showActionBar" aria-label="Schnellkontakt">
+  <a class="btn btn-portfolio" href="#kontakt" (click)="scrollToContact($event)">Erstgespräch anfragen</a>
+  <a class="btn btn-outline-portfolio" [href]="'mailto:' + contactEmail" aria-label="E-Mail an Robin Gerth">E-Mail</a>
+</nav>
