@@ -33,6 +33,13 @@
           <div class="consulting-card-body">
             <h3>{{ getOfferTitle(offer) }}</h3>
             <p>{{ getOfferText(offer) }}</p>
+            <a
+              *ngIf="offer.link"
+              class="consulting-card-link"
+              [routerLink]="offer.link.commands"
+              [attr.hreflang]="getCurrentLanguage() === 'de' ? null : 'de'"
+              >{{ getOfferLinkLabel(offer) }} <span aria-hidden="true">→</span></a
+            >
           </div>
         </article>
       </div>

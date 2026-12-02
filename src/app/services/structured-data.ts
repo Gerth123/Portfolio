@@ -69,6 +69,11 @@ const OFFERS: Record<Locale, { name: string; description: string }[]> = {
       description:
         'I turn a business idea into a lean prototype that lets you test your assumptions quickly.',
     },
+    {
+      name: 'Google Ads for local businesses',
+      description:
+        'For trades and service businesses on the Upper Rhine: search ads and a simple enquiry page, paid mainly on results.',
+    },
   ],
   de: [
     {
@@ -94,6 +99,11 @@ const OFFERS: Record<Locale, { name: string; description: string }[]> = {
       name: 'MVP-Entwicklung',
       description:
         'Ich baue aus einer Geschäftsidee einen schlanken Prototyp, mit dem sich Annahmen schnell testen lassen.',
+    },
+    {
+      name: 'Google-Anzeigen für lokale Betriebe',
+      description:
+        'Für Handwerker und Dienstleister am Hochrhein: Suchanzeigen und eine einfache Anfrageseite, überwiegend nach Ergebnis bezahlt.',
     },
   ],
 };
@@ -136,5 +146,57 @@ export function buildPersonSchema(locale: Locale) {
     '@type': 'ProfilePage',
     inLanguage: locale,
     mainEntity: person,
+  };
+}
+
+export const LOCAL_BUSINESS_PATH = 'lokale-betriebe';
+
+/**
+ * ProfessionalService JSON-LD for the German-only local business page.
+ * Like the homepage, it names only postcode and town, not the street.
+ * No ratings, reviews or prices: none exist that could be stated truthfully.
+ */
+export function buildLocalServiceSchema() {
+  const url = buildLocalizedUrl('de', LOCAL_BUSINESS_PATH);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${url}#service`,
+    name: 'Robin Gerth – Google-Anzeigen für lokale Betriebe',
+    description:
+      'Google-Suchanzeigen und eine einfache Anfrageseite für Handwerker und Dienstleister am Hochrhein, in den Landkreisen Waldshut und Lörrach. Vergütung überwiegend nach Ergebnis.',
+    url,
+    email: 'kontakt@robin-gerth.de',
+    image: 'https://robin-gerth.de/assets/logo/robin_curly_bracket.png',
+    inLanguage: 'de',
+    address: {
+      '@type': 'PostalAddress',
+      postalCode: '79804',
+      addressLocality: 'Dogern',
+      addressRegion: 'Baden-Württemberg',
+      addressCountry: 'DE',
+    },
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Landkreis Waldshut' },
+      { '@type': 'AdministrativeArea', name: 'Landkreis Lörrach' },
+      { '@type': 'Place', name: 'Hochrhein' },
+    ],
+    founder: {
+      '@type': 'Person',
+      name: 'Robin Gerth',
+      url: buildLocalizedUrl('de'),
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Leistungen für lokale Betriebe',
+      itemListElement: [
+        'Google-Suchanzeigen für lokale Betriebe',
+        'Einfache Anfrageseite (Landingpage)',
+        'Website-Pflege',
+        'Lokale Auffindbarkeit bei Google',
+        'Kleine Automationen für Anfragen und Bewertungen',
+      ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+    },
   };
 }

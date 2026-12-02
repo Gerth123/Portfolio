@@ -1,0 +1,544 @@
+// Uses the portfolio tokens from src/scss/_base.scss; no colours outside green / purple / white overlays.
+
+:host {
+  display: block;
+}
+
+.local-business {
+  overflow-x: clip;
+}
+
+// Section titles here are full sentences, so they use a smaller step of the scale than the homepage.
+.lb-section-title {
+  font-size: clamp(1.75rem, 4.4vw, 3rem);
+  line-height: 1.12;
+  min-width: 0;
+}
+
+.lb-lead {
+  max-width: 44rem;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+}
+
+.lb-small {
+  font-size: 0.95rem;
+}
+
+.lb-link {
+  color: var(--portfolio-green);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
+// Hero
+
+.lb-hero {
+  padding-top: calc(var(--portfolio-header-height) + clamp(2.5rem, 7vw, 5.5rem));
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.lb-hero-inner {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.4rem);
+  max-width: 52rem;
+}
+
+.lb-hero-title {
+  margin: 0;
+  font-size: clamp(2.1rem, 5.6vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.lb-hero-accent {
+  color: var(--portfolio-green);
+}
+
+.lb-hero-copy {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--portfolio-text-soft);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.lb-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.lb-hero-note {
+  margin: 0;
+  color: var(--portfolio-text-muted);
+  font-size: 0.92rem;
+}
+
+// Für wen
+
+.lb-trades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-trade {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(112, 230, 28, 0.32);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  background: rgba(112, 230, 28, 0.08);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 600;
+
+  &::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--portfolio-green);
+  }
+}
+
+// Ablauf
+
+.lb-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  border-radius: 0.75rem;
+  padding: clamp(1.1rem, 2.2vw, 1.5rem);
+
+  h3 {
+    margin: 0.35rem 0 0.45rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0;
+    color: var(--portfolio-text-muted);
+    line-height: 1.6;
+  }
+}
+
+.lb-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  background: var(--portfolio-purple);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+// Vergütung
+
+// Five cards: 3 + 2 on wide screens (the last two share the second row), 2 + 2 + 1 on tablets.
+.lb-terms {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+
+  > .lb-term {
+    grid-column: span 2;
+  }
+
+  > .lb-term:nth-child(4),
+  > .lb-term:nth-child(5) {
+    grid-column: span 3;
+  }
+}
+
+.lb-term,
+.lb-extra {
+  border-radius: 0.75rem;
+  padding: clamp(1.1rem, 2.2vw, 1.4rem);
+
+  h3 {
+    margin: 0 0 0.45rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    color: var(--portfolio-text-muted);
+    line-height: 1.6;
+  }
+}
+
+.lb-term {
+  border-left: 3px solid var(--portfolio-green);
+}
+
+.lb-honest {
+  max-width: 46rem;
+  margin: 1.5rem 0 0;
+  border-left: 3px solid var(--portfolio-purple);
+  padding-left: 1rem;
+  color: var(--portfolio-text-soft);
+  line-height: 1.65;
+}
+
+// Zusätzlich
+
+.lb-extras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+// FAQ
+
+.lb-faq {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 52rem;
+}
+
+.lb-faq-item {
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease;
+
+  &[open],
+  &:hover {
+    border-color: rgba(112, 230, 28, 0.45);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: 0.9rem 1.15rem;
+    cursor: pointer;
+    font-size: clamp(1rem, 1.5vw, 1.12rem);
+    font-weight: 600;
+    line-height: 1.35;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "+";
+      flex: none;
+      color: var(--portfolio-green);
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--portfolio-green);
+      outline-offset: 2px;
+      border-radius: 0.75rem;
+    }
+  }
+
+  &[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  p {
+    margin: 0;
+    padding: 0 1.15rem 1.1rem;
+    color: var(--portfolio-text-muted);
+    line-height: 1.65;
+  }
+}
+
+// Kontakt
+
+.lb-contact {
+  // Room for the mobile action bar while scrolling into the form.
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.lb-form {
+  border-radius: 0.75rem;
+
+  .card-body {
+    display: grid;
+    gap: 0.35rem;
+    padding: clamp(1.1rem, 4vw, 2.25rem);
+  }
+}
+
+.lb-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+
+  label {
+    color: var(--portfolio-text-soft);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+}
+
+.lb-optional {
+  color: var(--portfolio-text-muted);
+  font-weight: 400;
+}
+
+.lb-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+.lb-control {
+  width: 100%;
+  min-height: 3.1rem;
+  border: 1.5px solid var(--portfolio-purple);
+  border-radius: 0.625rem;
+  background-color: rgba(20, 29, 47, 0.78);
+  color: #fff;
+  // 16px keeps iOS Safari from zooming into the field on focus.
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  &:hover,
+  &:focus {
+    border-color: var(--portfolio-green);
+    background-color: rgba(20, 29, 47, 0.9);
+    box-shadow: 0 0 0 0.2rem rgba(112, 230, 28, 0.12);
+    color: #fff;
+    outline: none;
+  }
+
+  &.is-error {
+    border-color: #ff5b6e;
+  }
+}
+
+select.lb-control {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2370e61c' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+  cursor: pointer;
+
+  option {
+    background-color: var(--portfolio-bg);
+    color: #fff;
+  }
+}
+
+textarea.lb-control {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+input.lb-control:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px var(--portfolio-bg) inset;
+}
+
+.lb-error {
+  min-height: 1.1rem;
+  margin: 0 0 0.35rem;
+  color: #ff6b7a;
+  font-size: 0.84rem;
+  line-height: 1.25;
+  visibility: hidden;
+
+  &.visible {
+    visibility: visible;
+  }
+}
+
+.lb-privacy {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.65rem;
+  align-items: start;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.9rem;
+  line-height: 1.5;
+
+  .form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.1rem 0 0;
+    border-color: var(--portfolio-purple);
+    background-color: transparent;
+
+    &:checked {
+      border-color: var(--portfolio-green);
+      background-color: var(--portfolio-green);
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba(112, 230, 28, 0.14);
+    }
+  }
+
+  a {
+    color: var(--portfolio-green);
+    font-weight: 600;
+
+    &:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+  }
+
+  .lb-error {
+    grid-column: 2;
+    margin-top: 0.35rem;
+  }
+}
+
+.lb-status {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.lb-status--success {
+  color: var(--portfolio-green);
+}
+
+.lb-status--error {
+  color: #ff6b7a;
+}
+
+.lb-submit {
+  justify-self: start;
+  margin-top: 0.5rem;
+
+  &:disabled {
+    --bs-btn-disabled-bg: #6c757d;
+    --bs-btn-disabled-border-color: #6c757d;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-opacity: 0.76;
+    box-shadow: none;
+  }
+}
+
+// Mobile action bar
+
+.lb-action-bar {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .lb-terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > .lb-term,
+    > .lb-term:nth-child(4) {
+      grid-column: span 1;
+    }
+
+    > .lb-term:nth-child(5) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .lb-steps,
+  .lb-extras {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .lb-hero-actions .btn,
+  .lb-submit {
+    width: 100%;
+  }
+
+  .lb-field-row,
+  .lb-terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lb-terms > .lb-term:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .lb-action-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1020;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--portfolio-card-border);
+    background: rgba(20, 29, 47, 0.94);
+    backdrop-filter: blur(14px);
+    transition: transform 0.22s ease, visibility 0.22s ease;
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      box-shadow: none;
+      white-space: nowrap;
+    }
+
+    &.is-hidden {
+      visibility: hidden;
+      transform: translateY(110%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-faq-item,
+  .lb-faq-item summary::after,
+  .lb-action-bar {
+    transition: none !important;
+  }
+}

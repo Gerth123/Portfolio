@@ -4,6 +4,7 @@
   so each URL below returns real, distinct HTML (title, description, content)
   without requiring JavaScript execution. Language is part of the path
   (/en/..., /de/...); hreflang alternates are declared per URL.
+  /de/lokale-betriebe exists in German only, so it has no alternates.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -54,5 +55,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://robin-gerth.de/en/legal-notice" />
     <xhtml:link rel="alternate" hreflang="de" href="https://robin-gerth.de/de/legal-notice" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robin-gerth.de/en/legal-notice" />
+  </url>
+  <url>
+    <loc>https://robin-gerth.de/de/lokale-betriebe</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
